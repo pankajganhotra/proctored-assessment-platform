@@ -11,6 +11,7 @@ import { AssignmentsModule } from './modules/assignments/assignments.module';
 import { AttemptsModule } from './modules/attempts/attempts.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
+import { ProctoringModule } from './modules/proctoring/proctoring.module';
 import { UsersModule } from './modules/users/users.module';
 
 @Module({
@@ -39,6 +40,7 @@ import { UsersModule } from './modules/users/users.module';
     AssessmentsModule,
     AssignmentsModule,
     AttemptsModule,
+    ProctoringModule,
   ],
   providers: [
     // Order matters: rate limit first, then authenticate, then authorise.

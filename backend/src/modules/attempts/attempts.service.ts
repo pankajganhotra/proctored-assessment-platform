@@ -210,6 +210,19 @@ export class AttemptsService {
     return attempt;
   }
 
+  /** Atomically adds violations to an open attempt. Returns the new total, or null if it closed. */
+  async incrementViolations(attemptId: Types.ObjectId, count: number): Promise<number | null> {
+    const updated = await this.attemptModel
+      .findOneAndUpdate(
+        { _id: attemptId, status: AttemptStatus.InProgress },
+        { $inc: { violationCount: count } },
+        { new: true, projection: { violationCount: 1 } },
+      )
+      .lean()
+      .exec();
+    return updated?.violationCount ?? null;
+  }
+
   // ---------------------------------------------------------------------------
   // Finalisation and scoring
   // ---------------------------------------------------------------------------
