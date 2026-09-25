@@ -7,6 +7,7 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 import configuration, { AppConfig, envValidationSchema } from './config/configuration';
 import { AssessmentsModule } from './modules/assessments/assessments.module';
+import { AssignmentsModule } from './modules/assignments/assignments.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
 import { UsersModule } from './modules/users/users.module';
@@ -35,6 +36,7 @@ import { UsersModule } from './modules/users/users.module';
     UsersModule,
     AuthModule,
     AssessmentsModule,
+    AssignmentsModule,
   ],
   providers: [
     // Order matters: rate limit first, then authenticate, then authorise.
