@@ -229,6 +229,8 @@ function AttemptRunner({ attempt, initialOffsetMs }: { attempt: CandidateAttempt
   const answeredCount = questions.filter((q) => isAnswered(q.id)).length;
   const question = questions[current];
   const tone = timerTone(msLeft);
+  // Some mobile browsers have no Fullscreen API; the requirement cannot be enforced there.
+  const fullscreenSupported = document.fullscreenEnabled === true;
   const timeUp = msLeft <= 0;
 
   return (
@@ -349,7 +351,7 @@ function AttemptRunner({ attempt, initialOffsetMs }: { attempt: CandidateAttempt
         </div>
       )}
 
-      {proctoring.requireFullscreen && !isFullscreen && !timeUp && !submitting && (
+      {proctoring.requireFullscreen && fullscreenSupported && !isFullscreen && !timeUp && !submitting && (
         <div className="overlay" role="alertdialog" aria-modal="true" aria-labelledby="fs-title">
           <div className="card">
             <h2 id="fs-title">Fullscreen required</h2>
