@@ -1,8 +1,12 @@
 import { Types } from 'mongoose';
 import { AttemptSummaryDto } from '../assignments/dto/assignment.dto';
-import { Attempt } from './schemas/attempt.schema';
+import { Answer, Attempt } from './schemas/attempt.schema';
 
-export type AttemptRecord = Attempt & { _id: Types.ObjectId };
+/** Attempt as returned by lean queries, where the answers map is a plain object. */
+export type AttemptRecord = Omit<Attempt, 'answers'> & {
+  _id: Types.ObjectId;
+  answers?: Record<string, Answer>;
+};
 
 export function toAttemptSummary(attempt: AttemptRecord): AttemptSummaryDto {
   return {

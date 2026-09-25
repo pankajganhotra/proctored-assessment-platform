@@ -34,7 +34,7 @@ export class QuestionsService {
   }
 
   /** Includes the answer key. Only for admin views and scoring. */
-  findWithAnswerKey(assessmentId: string): Promise<QuestionWithKey[]> {
+  findWithAnswerKey(assessmentId: string | Types.ObjectId): Promise<QuestionWithKey[]> {
     return this.questionModel
       .find({ assessment: assessmentId })
       .select(ANSWER_KEY_FIELDS)
@@ -44,11 +44,19 @@ export class QuestionsService {
   }
 
   /** Candidate-safe projection: the answer key is excluded by the schema. */
-  findForCandidate(assessmentId: string) {
+  findForCandidate(assessmentId: string | Types.ObjectId) {
     return this.questionModel
       .find({ assessment: assessmentId })
       .select('type prompt options marks negativeMarks order')
       .sort({ order: 1, _id: 1 })
+      .lean()
+      .exec();
+  }
+
+  findOneForCandidate(assessmentId: string | Types.ObjectId, questionId: string) {
+    return this.questionModel
+      .findOne({ _id: questionId, assessment: assessmentId })
+      .select('type options')
       .lean()
       .exec();
   }
