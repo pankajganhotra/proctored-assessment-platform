@@ -6,7 +6,7 @@ import type { AssessmentStatus } from '../../api/types';
 import { AssessmentStatusBadge } from '../../components/AssessmentStatusBadge';
 import { EmptyState, ErrorMessage } from '../../components/Feedback';
 import { Spinner } from '../../components/Spinner';
-import { formatDateTime } from '../../utils/format';
+import { formatDateTime, plural } from '../../utils/format';
 
 const FILTERS: { label: string; value: AssessmentStatus | undefined }[] = [
   { label: 'All', value: undefined },
@@ -72,8 +72,8 @@ export function AssessmentsListPage() {
               <h3>{assessment.title}</h3>
               {assessment.description && <p className="muted small">{assessment.description}</p>}
               <div className="meta-list">
-                <span>{assessment.questionCount} questions</span>
-                <span>{assessment.totalMarks} marks</span>
+                <span>{plural(assessment.questionCount, 'question')}</span>
+                <span>{plural(assessment.totalMarks, 'mark')}</span>
                 <span>{assessment.durationMinutes} min</span>
                 {assessment.negativeMarking && <span>Negative marking</span>}
               </div>

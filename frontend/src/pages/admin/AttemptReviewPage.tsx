@@ -12,6 +12,7 @@ import {
   formatMarks,
   formatOffset,
   formatTime,
+  plural,
   QUESTION_TYPE_LABELS,
   SUBMIT_REASON_LABELS,
 } from '../../utils/format';
@@ -123,7 +124,7 @@ function AnswerCard({ attempt, question, index }: { attempt: AdminAttempt; quest
         <div className="question-meta">
           <strong>Q{index + 1}</strong>
           <span>{QUESTION_TYPE_LABELS[question.type]}</span>
-          <span>{formatMarks(question.marks)} marks</span>
+          <span>{plural(question.marks, 'mark')}</span>
         </div>
         <div className="row">
           {outcome && <StatusBadge tone={outcome.tone}>{outcome.label}</StatusBadge>}

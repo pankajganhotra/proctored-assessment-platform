@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { adminApi } from '../../api/endpoints';
 import type { AdminQuestion, AssessmentDetail, QuestionInput } from '../../api/types';
 import { EmptyState, ErrorMessage, StatusBadge } from '../../components/Feedback';
-import { formatMarks, QUESTION_TYPE_LABELS } from '../../utils/format';
+import { formatMarks, plural, QUESTION_TYPE_LABELS } from '../../utils/format';
 import { QuestionForm } from './QuestionForm';
 
 type Editing = { mode: 'new' } | { mode: 'edit'; questionId: string } | null;
@@ -144,7 +144,7 @@ function QuestionPreview({
         <div className="question-meta">
           <strong>Q{index + 1}</strong>
           <StatusBadge tone="info">{QUESTION_TYPE_LABELS[question.type]}</StatusBadge>
-          <span>{formatMarks(question.marks)} marks</span>
+          <span>{plural(question.marks, 'mark')}</span>
           {negativeMarking && question.negativeMarks > 0 && <span>−{formatMarks(question.negativeMarks)} if wrong</span>}
         </div>
         {actions}

@@ -49,3 +49,5 @@ export const formatOffset = (from: string, to: string) =>
   `+${formatCountdown(new Date(to).getTime() - new Date(from).getTime())}`;
 
 export const formatMarks = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(2).replace(/0$/, ''));
+
+export const plural = (count: number, word: string) => `${formatMarks(count)} ${word}${count === 1 ? '' : 's'}`;

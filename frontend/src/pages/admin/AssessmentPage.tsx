@@ -5,6 +5,7 @@ import { adminApi } from '../../api/endpoints';
 import { AssessmentStatusBadge } from '../../components/AssessmentStatusBadge';
 import { ErrorMessage } from '../../components/Feedback';
 import { FullPageSpinner } from '../../components/Spinner';
+import { plural } from '../../utils/format';
 import { AssessmentSettingsForm } from './AssessmentSettingsForm';
 import { CandidatesPanel } from './CandidatesPanel';
 import { QuestionsSection } from './QuestionsSection';
@@ -59,8 +60,8 @@ export function AssessmentPage() {
             <AssessmentStatusBadge status={assessment.status} />
           </div>
           <div className="meta-list" style={{ marginTop: 6 }}>
-            <span>{assessment.questionCount} questions</span>
-            <span>{assessment.totalMarks} marks</span>
+            <span>{plural(assessment.questionCount, 'question')}</span>
+            <span>{plural(assessment.totalMarks, 'mark')}</span>
             <span>{assessment.durationMinutes} min</span>
           </div>
         </div>

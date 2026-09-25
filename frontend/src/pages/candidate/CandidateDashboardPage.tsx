@@ -4,7 +4,7 @@ import { candidateApi } from '../../api/endpoints';
 import type { CandidateAssignment } from '../../api/types';
 import { EmptyState, ErrorMessage, StatusBadge } from '../../components/Feedback';
 import { Spinner } from '../../components/Spinner';
-import { formatDateTime, formatMarks } from '../../utils/format';
+import { formatDateTime, formatMarks, plural } from '../../utils/format';
 
 function describe(assignment: CandidateAssignment) {
   const { attempt, canStart } = assignment;
@@ -56,8 +56,8 @@ export function CandidateDashboardPage() {
                 {assessment.description && <p className="muted small">{assessment.description}</p>}
                 <div className="meta-list">
                   <span>{assessment.durationMinutes} min</span>
-                  <span>{assessment.questionCount} questions</span>
-                  <span>{assessment.totalMarks} marks</span>
+                  <span>{plural(assessment.questionCount, 'question')}</span>
+                  <span>{plural(assessment.totalMarks, 'mark')}</span>
                 </div>
                 {attempt?.status === 'submitted' && attempt.score != null && (
                   <p>

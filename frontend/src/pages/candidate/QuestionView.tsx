@@ -1,6 +1,6 @@
 import type { CandidateQuestion } from '../../api/types';
 import type { AnswerValue } from '../../features/attempt/autosave';
-import { formatMarks, QUESTION_TYPE_LABELS } from '../../utils/format';
+import { formatMarks, plural, QUESTION_TYPE_LABELS } from '../../utils/format';
 
 const EMPTY: AnswerValue = { selectedOptionIds: [], text: '' };
 // Clicks save almost immediately; typing waits for a pause.
@@ -49,7 +49,7 @@ export function QuestionView({
         <span>·</span>
         <span>{QUESTION_TYPE_LABELS[question.type]}</span>
         <span>·</span>
-        <span>{formatMarks(question.marks)} marks</span>
+        <span>{plural(question.marks, 'mark')}</span>
         {question.negativeMarks > 0 && <span className="badge badge-warning">−{formatMarks(question.negativeMarks)} if wrong</span>}
       </div>
       <p id={`q-${question.id}`} className="question-prompt">
